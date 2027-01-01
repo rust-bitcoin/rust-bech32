@@ -553,6 +553,15 @@ mod tests {
         }
     }
 
+    #[test]
+    fn correction_rejects_empty_error_pattern() {
+        // Both the evaluator and the errata locator have degree zero for an
+        // empty error pattern. The strict degree check rejects it before the
+        // final validation tries to index the empty correction.
+        let corrector = corrector_for_pattern::<Bech32>(&[]);
+        assert!(corrector.bch_errors().is_none());
+    }
+
     #[cfg(feature = "alloc")]
     #[test]
     fn correction_checks_roots_outside_the_bch_range() {
